@@ -5,6 +5,7 @@ import com.example.demo.DataAccess.Repository.MovieRepository;
 import com.example.demo.Presentation.DTO.Movie.MovieRequest;
 import com.example.demo.Presentation.DTO.Movie.MovieResponse;
 import com.example.demo.Presentation.Mapper.MovieMapper;
+import com.example.demo.Utilities.DuplicateResourceException;
 import com.example.demo.Utilities.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +37,12 @@ public class MovieService {
 
     @Transactional
     public MovieResponse create(MovieRequest req) {
+
+        // Check if a movie with the same title exists
+        if (movieRepository.existsByTitle(req.title())) {
+            throw new DuplicateResourceException("A movie with title '" + req.title() + "' already exists.");
+        }
+
         Movie movie = MovieMapper.toEntity(req);
         movieRepository.save(movie);
         return MovieMapper.toResponse(movie);
@@ -50,7 +57,7 @@ public class MovieService {
         movie.setGenre(req.genre());
         movie.setDuration(req.duration());
         movie.setRating(req.rating());
-        movie.setReleaseDate(req.ReleaseDate());
+        movie.setReleaseDate(req.releaseDate());
 
         movieRepository.save(movie);
         return MovieMapper.toResponse(movie);

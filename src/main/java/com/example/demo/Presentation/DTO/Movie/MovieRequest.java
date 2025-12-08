@@ -10,6 +10,6 @@ public record MovieRequest(
         @NotBlank @Size(max=80) String genre,
         @Positive int duration,
         @NotBlank @Size(max=80) String rating,
-        @NotNull LocalDate ReleaseDate
+        @NotNull LocalDate releaseDate
 ) {
 }

@@ -14,7 +14,7 @@ public final class MovieMapper {
                 .genre(req.genre())
                 .duration(req.duration())
                 .rating(req.rating())
-                .releaseDate(req.ReleaseDate())
+                .releaseDate(req.releaseDate())
                 .build();
     }
 
