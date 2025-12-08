@@ -33,6 +33,7 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok'
     // --- Database ---
     runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
     // --- Optional DevTools & Monitoring ---
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     // --- Tests ---
